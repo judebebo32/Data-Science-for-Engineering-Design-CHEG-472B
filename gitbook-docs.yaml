@@ -1,6 +1,6 @@
 $schema: https://api.gitbook.com/gitbook-docs.yaml
 site:
-  title: "CHEG 472B · Data Science for Engineering Design"
+  title: CHEG 472B · Data Science for Engineering Design
   structure:
     - type: space
       key: space-cheg-472b
