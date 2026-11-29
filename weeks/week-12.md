@@ -18,7 +18,8 @@ Each team is paired with a "red team".
 - [ ] An app or dashboard skeleton (Streamlit, or Hugging Face Spaces)
 
 ## 📝 Due
-**Group project progress review / draft repository.** The repo should be runnable with a README draft. Each member must have at least 3 meaningful commits.
+- **Group project progress review / draft repository.** The repo should be runnable with a README draft. Each member must have at least 3 meaningful commits.
+- [**HW 10 — Model Card and Datasheet**](../homework/hw-10-model-card-datasheet.md) (due before Week 13; it feeds the Deon checklist)
 
 ## 🎥 Videos
 | Video | Channel | Length |

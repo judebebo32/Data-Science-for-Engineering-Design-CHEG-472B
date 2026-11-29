@@ -13,7 +13,7 @@ Students learn to formulate engineering design questions as data problems; to im
 | Component | Weight |
 |---|---|
 | Team project (1) | 15 % |
-| Homework (HW 1–9) | 15 % |
+| Homework (HW 1–10) | 15 % |
 | Class contribution (activities, debates) | 5 % |
 | Individual projects (2) | 20 % |
 | GitHub repository | 5 % |
@@ -69,6 +69,6 @@ Class attendance is expected and counts toward class contribution. There are no 
 | 9 | [Individual Project Studio](weeks/week-09.md) | Peer + AI review | — | Individual project |
 | 10 | [Generative AI and AI-assisted coding](weeks/week-10.md) | Human vs. AI coding | Calculator, assistant, collaborator or engineer? | HW 7 |
 | 11 | [Group project launch; Git/GitHub](weeks/week-11.md) | GitHub lab; Hugging Face tour | Open-source or proprietary? | Group proposal; HW 8 |
-| 12 | [Group project studio](weeks/week-12.md) | AI red-team exercise | — | Progress review |
+| 12 | [Group project studio](weeks/week-12.md) | AI red-team exercise | — | Progress review; HW 10 |
 | 13 | [Responsible data science and ethics](weeks/week-13.md) | Deon checklist; failure scenarios | Should PEs approve AI-developed designs? | HW 9 |
 | 14 | [Final Design Expo](weeks/week-14.md) | Group presentations | What skills matter more as AI improves? | Final group project |

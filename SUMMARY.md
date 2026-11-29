@@ -35,6 +35,7 @@
   * [HW 6 — Engineering Classification](homework/hw-06-classification.md)
   * [HW 7 — AI Code Audit](homework/hw-07-ai-code-audit.md)
   * [HW 8 — Reproducible Repository](homework/hw-08-reproducible-repository.md)
+  * [HW 10 — Model Card and Datasheet](homework/hw-10-model-card-datasheet.md)
   * [HW 9 — Responsible AI and Ethics Reflection](homework/hw-09-ethics-reflection.md)
 
 ## Assessments and Projects
