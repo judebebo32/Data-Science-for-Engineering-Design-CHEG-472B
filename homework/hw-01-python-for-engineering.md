@@ -1,6 +1,6 @@
 # HW 1 — Python for Engineering
 
-**Released:** Week 2 · **Due:** before Week 3 class · **Weight:** one of 10 HWs (15 % total)
+**Released:** Week 2 · **Due:** before Week 3 class · **Weight:** one of 10 HWs (15 % total)\
 **Starter:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/judebebo32/Data-Science-for-Engineering-Design-CHEG-472B/blob/main/notebooks/01_Getting_Started_with_Python_in_Colab.ipynb) (reuse its functions)
 
 ## Goal

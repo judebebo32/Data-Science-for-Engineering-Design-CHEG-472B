@@ -16,7 +16,7 @@ Each deck has a **study mode** (flip cards, shuffle, a "still learning / I know 
 | Week 10 | [Generative AI and AI-Assisted Coding](https://judebebo32.github.io/Data-Science-for-Engineering-Design-CHEG-472B/flashcards.html?d=w10-generative-ai-coding) | 16 | [PDF](https://judebebo32.github.io/Data-Science-for-Engineering-Design-CHEG-472B/pdf/w10-generative-ai-coding.pdf) | [Kahoot .xlsx](https://github.com/judebebo32/Data-Science-for-Engineering-Design-CHEG-472B/raw/main/activities/kahoot/kahoot-w10-generative-ai-coding.xlsx) |
 | Week 13 | [Responsible Data Science and the Deon Ethics Checklist](https://judebebo32.github.io/Data-Science-for-Engineering-Design-CHEG-472B/flashcards.html?d=w13-ethics-deon) | 17 | [PDF](https://judebebo32.github.io/Data-Science-for-Engineering-Design-CHEG-472B/pdf/w13-ethics-deon.pdf) | [Kahoot .xlsx](https://github.com/judebebo32/Data-Science-for-Engineering-Design-CHEG-472B/raw/main/activities/kahoot/kahoot-w13-ethics-deon.xlsx) |
 
-**Printing:** print double-sided, flipping on the **long edge**, then cut along the dashed lines. Backs are mirrored so they line up with the fronts.
+**Printing:** print double-sided, flipping on the **long edge**, then cut along the dashed lines. Backs are mirrored so they line up with the fronts.\
 **Kahoot:** in Kahoot, choose *Create → Quiz → Import spreadsheet* and upload the `.xlsx` file. If the importer rejects the layout, download Kahoot's own template from the import dialog and paste in columns B–H.
 
 ## Sorting activities

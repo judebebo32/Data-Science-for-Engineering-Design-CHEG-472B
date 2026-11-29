@@ -1,6 +1,6 @@
 # HW 2 — Engineering Data Analysis (Weeks 3–4)
 
-**Released:** Week 3 · **Due:** before Week 5
+**Released:** Week 3 · **Due:** before Week 5\
 **Notebooks:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/judebebo32/Data-Science-for-Engineering-Design-CHEG-472B/blob/main/notebooks/02_NumPy_and_Pandas_with_Real_Engineering_Data.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/judebebo32/Data-Science-for-Engineering-Design-CHEG-472B/blob/main/notebooks/03_Statistics_and_Uncertainty_for_Engineers.ipynb)
 
 ## Goal

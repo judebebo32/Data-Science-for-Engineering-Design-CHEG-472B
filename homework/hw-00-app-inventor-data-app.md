@@ -1,7 +1,7 @@
 # HW 0 — Week 1 Design Assignment: Build a Data-Collecting App with MIT App Inventor
 
-**Released:** Week 1 · **Due:** before the Week 2 class · **Work:** individually or in pairs · **Time:** about 2–3 hours
-**Grade:** 0 / 5 / 10 rubric, counted under **Class contribution** (so the 10 numbered homeworks keep their 15 %)
+**Released:** Week 1 · **Due:** before the Week 2 class · **Work:** individually or in pairs · **Time:** about 2–3 hours\
+**Grade:** 0 / 5 / 10 rubric, counted under **Class contribution** (so the 10 numbered homeworks keep their 15 %)\
 **Tools:** [MIT App Inventor](https://ai2.appinventor.mit.edu/) (free, in the browser) and the MIT App Inventor Companion app on an Android or iOS phone. No coding experience is needed.
 
 ## Goal

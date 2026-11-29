@@ -1,6 +1,6 @@
 # Final Group Project — Engineering Design with Data Science
 
-**Weight:** 15 % team project + part of the 5 % GitHub repository · **Teams:** 3–4 students
+**Weight:** 15 % team project + part of the 5 % GitHub repository · **Teams:** 3–4 students\
 **Timeline:** launch Week 11 → studio and red-team Week 12 → ethics Week 13 → **Design Expo Week 14**
 
 ## Choosing your project

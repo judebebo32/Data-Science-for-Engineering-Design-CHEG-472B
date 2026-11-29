@@ -1,9 +1,9 @@
 # Course Information
 
-**Course:** CHEG 472B · Data Science for Engineering Design · Spring 2026
-**Instructor:** Dr. Jude Okolie, Department of Chemical Engineering · jude.okolie@bucknell.edu
-**Course site:** Moodle (announcements, submissions). This book holds the learning materials.
-**Software:** Google Colab (free, browser-based). Please be familiar with Colab before the first class; see [Getting started with Colab](getting-started-colab.md).
+**Course:** CHEG 472B · Data Science for Engineering Design · Spring 2026\
+**Instructor:** Dr. Jude Okolie, Department of Chemical Engineering · jude.okolie@bucknell.edu\
+**Course site:** Moodle (announcements, submissions). This book holds the learning materials.\
+**Software:** Google Colab (free, browser-based). Please be familiar with Colab before the first class; see [Getting started with Colab](getting-started-colab.md).\
 **Textbook:** provided as PDFs on Moodle. Free readings are linked from each week.
 
 ## Course description

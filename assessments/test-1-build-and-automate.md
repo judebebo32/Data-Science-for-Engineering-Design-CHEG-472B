@@ -1,7 +1,7 @@
 # Test 1 — Build It, Measure It, Automate It
 
-**When:** after Week 2 (announced in Week 2; build time ≈ 2 weeks; demo in class)
-**Format:** teams of 2–3 · **Grade:** 0 / 5 / 10 rubric (part of Tests, 10 %)
+**When:** after Week 2 (announced in Week 2; build time ≈ 2 weeks; demo in class)\
+**Format:** teams of 2–3 · **Grade:** 0 / 5 / 10 rubric (part of Tests, 10 %)\
 **Hardware:** each team receives an **ELEGOO Smart Robot Car Kit V4.0**. You may instead (or additionally) use 3D-printed parts or another kit from the lists below.
 
 ## The challenge
