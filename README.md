@@ -5,7 +5,7 @@ coverY: 0
 
 # CHEG 472B · Data Science for Engineering Design
 
-**Bucknell University · Department of Chemical Engineering · Spring 2026**
+**Bucknell University · Department of Chemical Engineering · Spring 2026**\
 **Instructor:** Dr. Jude Okolie · jude.okolie@bucknell.edu
 
 Welcome! This course teaches engineers to **use data, Python and AI to make better design decisions**, and to know when *not* to trust them. Every week combines a short concept introduction, a hands-on activity with **real, messy engineering data**, and a debate about AI in engineering practice.
