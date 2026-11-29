@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anscombe&#x27;s quartet · CHEG 472B</title><link rel="stylesheet" href="app.css"></head>
+<body><header class="top"><a class="brand" href="index.html">CHEG 472B <span>·</span> Data Science for Engineering Design</a>
+<nav><a href="index.html">All activities</a><a href="https://judeokolie.gitbook.io/">Course book</a></nav></header>
+<main>
+<span class="pill">Week 6</span><h1>Always Plot Your Data: Anscombe's Quartet</h1>
+<p>Four sensor-calibration datasets. Their summary statistics are below and they are (almost) identical. <b>Before revealing:</b> in pairs, sketch what you think each scatter plot looks like. Would you fit the same straight line to all four?</p>
+<div class="panel"><table class="cm" id="tbl"></table></div>
+<div class="toolbar"><button class="btn orange" id="rev">Reveal the plots</button></div>
+<div class="grid" id="plots" hidden></div>
+<h2>Discussion prompts</h2><ol><li>Which dataset is truly linear with noise? Which is curved? Which is driven by one outlier?</li>
+<li>Which engineering situations produce each pattern (sensor saturation, one bad reading, a non-linear physics law)?</li><li>What would you do next with each dataset before modelling?</li></ol></main>
+<footer>CHEG 472B · Bucknell University · Dr. Jude Okolie. Free to use in class. Deon checklist © DrivenData (MIT licence).</footer>
+<script src="data.js"></script><script>const A={"I": [[10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5], [8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68]], "II": [[10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5], [9.14, 8.14, 8.74, 8.77, 9.26, 8.1, 6.13, 3.1, 9.13, 7.26, 4.74]], "III": [[10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5], [7.46, 6.77, 12.74, 7.11, 7.81, 8.84, 6.08, 5.39, 8.15, 6.42, 5.73]], "IV": [[8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8], [6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.5, 5.56, 7.91, 6.89]]};
+const $=id=>document.getElementById(id),mean=a=>a.reduce((s,v)=>s+v,0)/a.length,vr=a=>{const m=mean(a);return a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1)};
+let rows='<tr><th>Dataset</th><th>mean x</th><th>var x</th><th>mean y</th><th>var y</th><th>corr</th><th>best-fit line</th></tr>';
+for(const k in A){const[x,y]=A[k],mx=mean(x),my=mean(y);let sxy=0;x.forEach((v,i)=>sxy+=(v-mx)*(y[i]-my));sxy/=x.length-1;const b=sxy/vr(x),r=sxy/Math.sqrt(vr(x)*vr(y));
+ rows+=`<tr><td>${k}</td><td>${mx.toFixed(2)}</td><td>${vr(x).toFixed(2)}</td><td>${my.toFixed(2)}</td><td>${vr(y).toFixed(2)}</td><td>${r.toFixed(3)}</td><td>y = ${(my-b*mx).toFixed(2)} + ${b.toFixed(3)}x</td></tr>`;}
+$('tbl').innerHTML=rows;
+$('rev').onclick=()=>{$('plots').hidden=false;$('plots').innerHTML='';for(const k in A){const c=document.createElement('canvas');c.width=420;c.height=320;const d=document.createElement('div');d.className='panel';d.innerHTML='<b>Dataset '+k+'</b>';d.appendChild(c);$('plots').appendChild(d);
+ const g=c.getContext('2d'),X=x=>30+(x-2)/18*370,Y=y=>300-(y-2)/12*280;g.strokeStyle='#dfe3ec';g.strokeRect(30,20,370,280);
+ g.strokeStyle='#E87722';g.lineWidth=2;g.beginPath();g.moveTo(X(2),Y(3+.5*2));g.lineTo(X(20),Y(3+.5*20));g.stroke();
+ const[x,y]=A[k];x.forEach((v,i)=>{g.fillStyle='#003865';g.beginPath();g.arc(X(v),Y(y[i]),6,0,7);g.fill();});}};</script></body></html>

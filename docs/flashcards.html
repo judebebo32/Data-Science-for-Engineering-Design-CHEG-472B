@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flashcards · CHEG 472B</title><link rel="stylesheet" href="app.css"></head>
+<body><header class="top"><a class="brand" href="index.html">CHEG 472B <span>·</span> Data Science for Engineering Design</a>
+<nav><a href="index.html">All activities</a><a href="https://judeokolie.gitbook.io/">Course book</a></nav></header>
+<main>
+<div id="hd"></div>
+<div class="toolbar"><button class="btn primary" id="mStudy">Study cards</button><button class="btn" id="mQuiz">Quiz mode (Kahoot-style)</button>
+<span style="flex:1"></span><button class="btn" id="shuf">Shuffle</button><a class="btn" id="pdf" target="_blank">Printable PDF</a></div>
+<div id="study">
+ <div class="progress"><div id="bar"></div></div>
+ <div class="stage"><div class="fc" id="card"><div class="face front"><small id="n1"></small><div id="front"></div></div><div class="face back"><small id="n2"></small><div id="back"></div></div></div></div>
+ <div class="toolbar" style="justify-content:center"><button class="btn" id="prev">← Prev</button><button class="btn orange" id="flip">Flip (space)</button><button class="btn" id="next">Next →</button></div>
+ <div class="toolbar" style="justify-content:center"><button class="btn" id="learning">Still learning</button><button class="btn" id="know">I know it ✓</button><span class="muted" id="piles"></span></div>
+ <p class="center muted">Keys: <kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>space</kbd> flip · Tip: in class, show the term, let pairs explain it for 30 s, then flip.</p>
+</div>
+<div id="quiz" hidden></div></main>
+<footer>CHEG 472B · Bucknell University · Dr. Jude Okolie. Free to use in class. Deon checklist © DrivenData (MIT licence).</footer>
+<script src="data.js"></script><script>
+const P=new URLSearchParams(location.search), D=COURSE.decks.find(d=>d.slug==P.get('d'))||COURSE.decks[0];
+document.title=D.title+' · CHEG 472B';
+document.getElementById('hd').innerHTML=`<span class="pill">${D.week}</span><h1>${D.title}</h1>`;
+document.getElementById('pdf').href='pdf/'+D.slug+'.pdf';
+let order=D.cards.map((_,i)=>i), i=0, known=new Set();
+const $=id=>document.getElementById(id), card=$('card');
+function show(){const c=D.cards[order[i]];card.classList.remove('flipped');
+ setTimeout(()=>{$('front').textContent=c[0];$('back').textContent=c[1];},150);
+ $('n1').textContent=$('n2').textContent=`${i+1} / ${order.length}`;$('bar').style.width=((i+1)/order.length*100)+'%';
+ $('piles').textContent=`Known: ${known.size} · Remaining: ${D.cards.length-known.size}`;}
+const flip=()=>card.classList.toggle('flipped'), nav=k=>{i=(i+k+order.length)%order.length;show();};
+card.onclick=flip;$('flip').onclick=flip;$('next').onclick=()=>nav(1);$('prev').onclick=()=>nav(-1);
+$('know').onclick=()=>{known.add(order[i]);nav(1)};$('learning').onclick=()=>{known.delete(order[i]);nav(1)};
+$('shuf').onclick=()=>{order.sort(()=>Math.random()-.5);i=0;show();};
+document.addEventListener('keydown',e=>{if($('study').hidden)return;if(e.key==' '){e.preventDefault();flip()}if(e.key=='ArrowRight')nav(1);if(e.key=='ArrowLeft')nav(-1);});
+show();
+// quiz
+let qi=0,score=0,qorder=[];
+function startQuiz(){qorder=D.kahoot.map((_,k)=>k).sort(()=>Math.random()-.5);qi=0;score=0;renderQ();}
+function renderQ(){const box=$('quiz');if(qi>=qorder.length){box.innerHTML=`<div class="q center"><h2>Score: ${score} / ${qorder.length}</h2><button class="btn primary" id="again">Play again</button></div>`;$('again').onclick=startQuiz;return;}
+ const q=D.kahoot[qorder[qi]];let t=q[3],timer;
+ box.innerHTML=`<div class="q"><div class="toolbar"><span class="pill">Question ${qi+1} of ${qorder.length}</span><span style="flex:1"></span><span class="score" id="tm">${t}s</span></div><h2 style="margin-top:4px">${q[0]}</h2><div class="opts">${q[1].map((a,k)=>`<button class="opt" data-k="${k+1}">${['▲','◆','●','■'][k]} ${a}</button>`).join('')}</div><p id="fb" class="score"></p></div>`;
+ const opts=[...box.querySelectorAll('.opt')];
+ const finish=k=>{clearInterval(timer);opts.forEach(o=>{o.disabled=true;if(+o.dataset.k==q[2])o.classList.add('right');else o.classList.add('dim')});
+  const ok=k==q[2];if(ok)score++;$('fb').innerHTML=(ok?'✅ Correct!':k?'❌ Not quite.':'⏰ Time!')+` <button class="btn primary" id="nq" style="margin-left:10px">Next</button>`;$('nq').onclick=()=>{qi++;renderQ()};};
+ opts.forEach(o=>o.onclick=()=>finish(+o.dataset.k));
+ timer=setInterval(()=>{t--;$('tm').textContent=t+'s';if(t<=0)finish(0)},1000);}
+$('mQuiz').onclick=()=>{$('study').hidden=true;$('quiz').hidden=false;$('mQuiz').classList.add('primary');$('mStudy').classList.remove('primary');startQuiz();};
+$('mStudy').onclick=()=>{$('study').hidden=false;$('quiz').hidden=true;$('mStudy').classList.add('primary');$('mQuiz').classList.remove('primary');};
+</script></body></html>

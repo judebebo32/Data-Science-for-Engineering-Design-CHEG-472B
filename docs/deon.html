@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deon ethics checklist · CHEG 472B</title><link rel="stylesheet" href="app.css"></head>
+<body><header class="top"><a class="brand" href="index.html">CHEG 472B <span>·</span> Data Science for Engineering Design</a>
+<nav><a href="index.html">All activities</a><a href="https://judeokolie.gitbook.io/">Course book</a></nav></header>
+<main>
+<span class="pill">Week 13</span><h1>Interactive Deon Ethics Checklist</h1>
+<p>Pick a scenario (or your group project). For each item, decide <b>Yes / Partly / No / N/A</b> and write the evidence or the action you will take. Export the result as a Markdown file to commit to your repo as <code>ETHICS.md</code>.</p>
+<div class="panel"><label><b>Scenario:</b> <select id="sc"></select></label><p id="sd" class="muted"></p><textarea id="own" placeholder="Describe your project here…" style="width:100%;min-height:60px" hidden></textarea></div>
+<div id="list"></div>
+<div class="toolbar"><button class="btn primary" id="exp">Download ETHICS.md</button><button class="btn" id="clr">Clear my answers</button><span class="muted" id="prog"></span></div>
+<p class="muted">Checklist items from <a href="https://deon.drivendata.org/">Deon</a> by DrivenData (MIT licence). Answers are kept only in this browser.</p></main>
+<footer>CHEG 472B · Bucknell University · Dr. Jude Okolie. Free to use in class. Deon checklist © DrivenData (MIT licence).</footer>
+<script src="data.js"></script><script>const SC=[["Predictive maintenance for municipal water pumps", "A city wants a model that predicts pump failures from vibration, current and maintenance logs. Crews are dispatched based on the predictions."], ["AI control of a bioreactor", "A start-up uses reinforcement learning to adjust feed rate and temperature in a pharmaceutical bioreactor."], ["Air-quality hotspot map from low-cost sensors", "A student team maps neighbourhood PM2.5 with volunteer-hosted sensors, and the city plans to use it to site new bus routes."], ["Computer-vision weld inspection", "A shipyard replaces some human weld inspections with a camera + CNN classifier."], ["Your own group project", "Describe your project in the box below."]];
+const $=id=>document.getElementById(id),S=COURSE.deon;let st={};try{st=JSON.parse(localStorage.getItem('deon472')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('deon472',JSON.stringify(st))}catch(e){};prog()};
+SC.forEach((s,i)=>$('sc').innerHTML+=`<option value="${i}">${s[0]}</option>`);
+$('sc').onchange=()=>{const i=+$('sc').value;$('sd').textContent=SC[i][1];$('own').hidden=i!=SC.length-1;};$('sc').onchange();
+let h='';S.forEach(sec=>{h+=`<h2>${sec.section_id}. ${sec.title}</h2>`;sec.lines.forEach(l=>{h+=`<div class="deon-item"><b>${l.line_id} ${l.line_summary}</b><div class="muted">${l.line}</div>
+<div class="toolbar">${['Yes','Partly','No','N/A'].map(v=>`<label><input type="radio" name="${l.line_id}" value="${v}"> ${v}</label>`).join(' ')}</div><textarea data-id="${l.line_id}" placeholder="Evidence / risk / action we will take"></textarea></div>`;});});
+$('list').innerHTML=h;
+document.querySelectorAll('input[type=radio]').forEach(r=>{if((st[r.name]||{}).v==r.value)r.checked=true;r.onchange=()=>{st[r.name]=st[r.name]||{};st[r.name].v=r.value;save()}});
+document.querySelectorAll('textarea[data-id]').forEach(t=>{t.value=(st[t.dataset.id]||{}).n||'';t.oninput=()=>{st[t.dataset.id]=st[t.dataset.id]||{};st[t.dataset.id].n=t.value;save()}});
+function prog(){const n=S.reduce((a,s)=>a+s.lines.length,0),d=Object.values(st).filter(x=>x.v).length;$('prog').textContent=`${d} / ${n} items answered`;}prog();
+$('clr').onclick=()=>{st={};save();location.reload()};
+$('exp').onclick=()=>{const i=+$('sc').value;let md=`# Data Science Ethics Checklist\n\n**Project:** ${i==SC.length-1?$('own').value:SC[i][0]+' — '+SC[i][1]}\n\n`;
+ S.forEach(sec=>{md+=`## ${sec.section_id}. ${sec.title}\n`;sec.lines.forEach(l=>{const a=st[l.line_id]||{};md+=`- [${a.v=='Yes'?'x':' '}] **${l.line_id} ${l.line_summary}**: ${l.line}\n  - *Status:* ${a.v||'not answered'}${a.n?'\n  - *Notes:* '+a.n.replace(/\n/g,' '):''}\n`;});md+='\n';});
+ md+='\n*Checklist generated with [deon](https://deon.drivendata.org/) items (MIT licence, DrivenData).*\n';
+ const b=new Blob([md],{type:'text/markdown'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='ETHICS.md';a.click();};</script></body></html>

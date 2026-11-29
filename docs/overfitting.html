@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overfitting explorer · CHEG 472B</title><link rel="stylesheet" href="app.css"></head>
+<body><header class="top"><a class="brand" href="index.html">CHEG 472B <span>·</span> Data Science for Engineering Design</a>
+<nav><a href="index.html">All activities</a><a href="https://judeokolie.gitbook.io/">Course book</a></nav></header>
+<main>
+<span class="pill">Week 7</span><h1>Overfitting Explorer</h1>
+<p>Noisy measurements of a smooth process (think: reaction rate vs. temperature). Fit polynomials of increasing degree. Watch the <b>training error</b> keep falling while the <b>test error</b> turns back up. That turning point is the bias–variance trade-off.</p>
+<div class="two"><div class="panel"><canvas id="cv" width="900" height="460"></canvas>
+<label>Polynomial degree: <b id="dv"></b><input type="range" id="deg" min="0" max="15" step="1" value="1"></label>
+<label>Training points: <b id="nv"></b><input type="range" id="np" min="8" max="80" step="1" value="15"></label>
+<label>Noise level: <b id="sv"></b><input type="range" id="ns" min="0" max="0.6" step="0.02" value="0.25"></label>
+<div class="toolbar"><button class="btn" id="new">New random sample</button></div></div>
+<div class="panel"><canvas id="cv2" width="600" height="420"></canvas><div id="mets"></div></div></div>
+<h2>Discussion prompts</h2><ol><li>Which degree gives the lowest <b>test</b> RMSE? Does it change with more training points?</li><li>At degree 15 with 15 points, what is the training RMSE, and why?</li><li>How would you pick the degree if you had <i>no</i> test set? (Hint: cross-validation.)</li><li>Look at the curve outside the data range. Why is extrapolation dangerous?</li></ol></main>
+<footer>CHEG 472B · Bucknell University · Dr. Jude Okolie. Free to use in class. Deon checklist © DrivenData (MIT licence).</footer>
+<script src="data.js"></script><script>
+const $=id=>document.getElementById(id);
+function randn(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+const f=x=>Math.sin(2.5*x)+0.3*x;let tr=[],te=[];
+function sample(){const n=+$('np').value,s=+$('ns').value;tr=[];te=[];
+ for(let k=0;k<n;k++){const x=Math.random()*2-1;tr.push([x,f(x)+s*randn()]);}for(let k=0;k<200;k++){const x=Math.random()*2-1;te.push([x,f(x)+s*randn()]);}}
+function fit(pts,d){const m=d+1,A=[...Array(m)].map(()=>new Array(m+1).fill(0));
+ pts.forEach(([x,y])=>{const p=[];for(let j=0;j<m;j++)p.push(x**j);for(let r=0;r<m;r++){for(let c=0;c<m;c++)A[r][c]+=p[r]*p[c];A[r][m]+=p[r]*y;}});
+ for(let r=0;r<m;r++)A[r][r]+=1e-9;
+ for(let c=0;c<m;c++){let p=c;for(let r=c+1;r<m;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];
+  for(let r=0;r<m;r++){if(r==c)continue;const k=A[r][c]/A[c][c];for(let j=c;j<=m;j++)A[r][j]-=k*A[c][j];}}
+ return A.map((row,r)=>row[m]/row[r]);}
+const ev=(b,x)=>b.reduce((s,c,j)=>s+c*x**j,0), rmse=(b,P)=>Math.sqrt(P.reduce((s,[x,y])=>s+(ev(b,x)-y)**2,0)/P.length);
+function draw(){const d=+$('deg').value;$('dv').textContent=d;$('nv').textContent=$('np').value;$('sv').textContent=$('ns').value;
+ const c=$('cv'),g=c.getContext('2d'),W=c.width,H=c.height,X=x=>40+(x+1.15)/2.3*(W-60),Y=y=>H/2-y*H/5;g.clearRect(0,0,W,H);
+ g.strokeStyle='#dfe3ec';g.beginPath();g.moveTo(0,Y(0));g.lineTo(W,Y(0));g.stroke();
+ te.forEach(([x,y])=>{g.fillStyle='rgba(0,56,101,.18)';g.beginPath();g.arc(X(x),Y(y),3,0,7);g.fill();});
+ tr.forEach(([x,y])=>{g.fillStyle='#E87722';g.beginPath();g.arc(X(x),Y(y),6,0,7);g.fill();});
+ const b=fit(tr,Math.min(d,tr.length-1));g.strokeStyle='#003865';g.lineWidth=3;g.beginPath();
+ for(let x=-1.15;x<=1.15;x+=.005){const y=Math.max(-2.6,Math.min(2.6,ev(b,x)));x==-1.15?g.moveTo(X(x),Y(y)):g.lineTo(X(x),Y(y));}g.stroke();
+ g.strokeStyle='#1a7f4b';g.setLineDash([6,6]);g.lineWidth=2;g.beginPath();for(let x=-1.15;x<=1.15;x+=.01){x==-1.15?g.moveTo(X(x),Y(f(x))):g.lineTo(X(x),Y(f(x)));}g.stroke();g.setLineDash([]);
+ g.font='14px system-ui';g.fillStyle='#1d2433';g.fillText('● training   ● test (faint)   — model   - - true process',50,22);
+ // error curves
+ const c2=$('cv2'),h=c2.getContext('2d'),W2=c2.width,H2=c2.height;h.clearRect(0,0,W2,H2);let er=[];
+ for(let k=0;k<=15;k++){const bb=fit(tr,Math.min(k,tr.length-1));er.push([rmse(bb,tr),rmse(bb,te)]);}
+ const mx=Math.min(1.5,Math.max(...er.map(e=>e[1]))),XX=k=>50+k*(W2-70)/15,YY=v=>H2-40-Math.min(v,mx)/mx*(H2-70);
+ [[0,'#E87722','train RMSE'],[1,'#003865','test RMSE']].forEach(([i,col,lab],q)=>{h.strokeStyle=col;h.lineWidth=3;h.beginPath();er.forEach((e,k)=>k?h.lineTo(XX(k),YY(e[i])):h.moveTo(XX(k),YY(e[i])));h.stroke();h.fillStyle=col;h.fillText(lab,W2-130,24+q*18);});
+ h.strokeStyle='#b42318';h.beginPath();h.moveTo(XX(d),20);h.lineTo(XX(d),H2-40);h.stroke();h.fillStyle='#5b6475';h.font='13px system-ui';h.fillText('polynomial degree →',W2/2-60,H2-10);h.fillText('0',XX(0)-4,H2-26);h.fillText('15',XX(15)-8,H2-26);
+ const best=er.reduce((bi,e,k)=>e[1]<er[bi][1]?k:bi,0);
+ $('mets').innerHTML=`<div class="metric"><span>Train RMSE</span><b>${er[d][0].toFixed(3)}</b></div><div class="metric"><span>Test RMSE</span><b>${er[d][1].toFixed(3)}</b></div><div class="metric"><span>Best degree on test</span><b>${best}</b></div>`;}
+['deg'].forEach(id=>$(id).oninput=draw);['np','ns'].forEach(id=>$(id).oninput=()=>{sample();draw()});$('new').onclick=()=>{sample();draw()};sample();draw();
+</script></body></html>

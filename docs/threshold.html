@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Threshold explorer · CHEG 472B</title><link rel="stylesheet" href="app.css"></head>
+<body><header class="top"><a class="brand" href="index.html">CHEG 472B <span>·</span> Data Science for Engineering Design</a>
+<nav><a href="index.html">All activities</a><a href="https://judeokolie.gitbook.io/">Course book</a></nav></header>
+<main>
+<span class="pill">Week 8</span><h1>Leak-Detector Threshold Explorer</h1>
+<p>A pipeline classifier outputs a <b>leak probability</b> for each hour of sensor data. Move the threshold and the class balance, and set the cost of each error type. Find the threshold that minimises total cost. Is it 0.5?</p>
+<div class="two"><div class="panel"><canvas id="cv" width="900" height="420"></canvas>
+<label>Decision threshold: <b id="tv"></b><input type="range" id="th" min="0.01" max="0.99" step="0.01" value="0.5"></label>
+<label>Leaks as % of hours: <b id="pv"></b><input type="range" id="pr" min="1" max="50" step="1" value="5"></label>
+<label>Model quality (separation): <b id="sv"></b><input type="range" id="sp" min="0.5" max="3" step="0.1" value="1.6"></label>
+<label><input type="checkbox" id="sep"> Scale each class to its own peak (to see the rare leak class)</label></div>
+<div class="panel"><table class="cm"><tr><th></th><th>Predicted leak</th><th>Predicted OK</th></tr>
+<tr><th>Actual leak</th><td id="tp" style="background:#e7f6ee"></td><td id="fn" style="background:#fdecea"></td></tr>
+<tr><th>Actual OK</th><td id="fp" style="background:#fff4e5"></td><td id="tn" style="background:#eef1f7"></td></tr></table>
+<div id="mets"></div>
+<label>Cost of a missed leak (FN), $: <input type="number" id="cfn" value="250000" style="width:120px"></label><br>
+<label>Cost of a false alarm (FP), $: <input type="number" id="cfp" value="5000" style="width:120px"></label>
+<p class="score" id="cost"></p><button class="btn orange" id="best">Find min-cost threshold</button></div></div>
+<h2>Discussion prompts</h2><ol><li>At 5 % leaks, what accuracy do you get by setting the threshold to 0.99? Why is accuracy misleading here?</li>
+<li>Which threshold maximises F1? Is it the same as the min-cost threshold? Why not?</li><li>Make the model worse (lower separation). How does the best threshold move?</li>
+<li>Who should decide the cost numbers? An engineer, a manager, or regulators?</li></ol></main>
+<footer>CHEG 472B · Bucknell University · Dr. Jude Okolie. Free to use in class. Deon checklist © DrivenData (MIT licence).</footer>
+<script src="data.js"></script><script>
+const $=id=>document.getElementById(id), N=10000;
+function randn(s){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+let z0=[],z1=[];for(let k=0;k<N;k++){z0.push(randn());z1.push(randn());}
+const sig=x=>1/(1+Math.exp(-x));
+function scores(){const p=+$('pr').value/100,s=+$('sp').value,n1=Math.round(N*p);
+ return {pos:z1.slice(0,n1).map(z=>sig(z+s)),neg:z0.slice(0,N-n1).map(z=>sig(z-s))};}
+function cmAt(S,t){let tp=0,fn=0,fp=0,tn=0;S.pos.forEach(v=>v>=t?tp++:fn++);S.neg.forEach(v=>v>=t?fp++:tn++);return{tp,fn,fp,tn};}
+function draw(){const S=scores(),t=+$('th').value;$('tv').textContent=t.toFixed(2);$('pv').textContent=$('pr').value+'%';$('sv').textContent=$('sp').value;
+ const c=$('cv'),g=c.getContext('2d'),W=c.width,H=c.height,B=50,h0=new Array(B).fill(0),h1=new Array(B).fill(0);
+ S.neg.forEach(v=>h0[Math.min(B-1,Math.floor(v*B))]++);S.pos.forEach(v=>h1[Math.min(B-1,Math.floor(v*B))]++);
+ const m0=$('sep').checked?Math.max(...h0):Math.max(...h0,...h1),m1=$('sep').checked?Math.max(...h1):m0;g.clearRect(0,0,W,H);const pl=50,pb=40,w=(W-pl-10)/B;
+ g.font='14px system-ui';g.fillStyle='#5b6475';g.fillText('predicted leak probability →',W/2-90,H-8);g.fillText('0',pl-4,H-pb+18);g.fillText('1',W-18,H-pb+18);
+ for(let k=0;k<B;k++){const y0=(H-pb-10)*h0[k]/m0,y1=(H-pb-10)*h1[k]/m1;g.fillStyle='rgba(0,56,101,.55)';g.fillRect(pl+k*w,H-pb-y0,w-1,y0);g.fillStyle='rgba(232,119,34,.75)';g.fillRect(pl+k*w,H-pb-y1,w-1,y1);}
+ g.strokeStyle='#b42318';g.lineWidth=3;g.beginPath();g.moveTo(pl+t*(W-pl-10),0);g.lineTo(pl+t*(W-pl-10),H-pb);g.stroke();
+ g.fillStyle='rgba(0,56,101,.8)';g.fillRect(W-210,12,14,14);g.fillStyle='#1d2433';g.fillText('no leak (actual)',W-190,24);g.fillStyle='rgba(232,119,34,.9)';g.fillRect(W-210,34,14,14);g.fillStyle='#1d2433';g.fillText('leak (actual)',W-190,46);
+ const m=cmAt(S,t);['tp','fn','fp','tn'].forEach(k=>$(k).textContent=m[k].toLocaleString());
+ const prec=m.tp/(m.tp+m.fp)||0,rec=m.tp/(m.tp+m.fn)||0,f1=2*prec*rec/(prec+rec)||0,acc=(m.tp+m.tn)/N;
+ $('mets').innerHTML=[['Accuracy',acc],['Precision',prec],['Recall',rec],['F1',f1]].map(([a,b])=>`<div class="metric"><span>${a}</span><b>${(b*100).toFixed(1)}%</b></div>`).join('');
+ const cost=m.fn*+$('cfn').value+m.fp*+$('cfp').value;$('cost').textContent='Total cost: $'+cost.toLocaleString();return S;}
+$('best').onclick=()=>{const S=scores();let bt=.5,bc=Infinity;for(let t=.01;t<.995;t+=.01){const m=cmAt(S,t),c=m.fn*+$('cfn').value+m.fp*+$('cfp').value;if(c<bc){bc=c;bt=t}}$('th').value=bt.toFixed(2);draw();};
+['th','pr','sp','cfn','cfp','sep'].forEach(id=>$(id).oninput=draw);draw();
+</script></body></html>

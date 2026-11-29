@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorting activity · CHEG 472B</title><link rel="stylesheet" href="app.css"></head>
+<body><header class="top"><a class="brand" href="index.html">CHEG 472B <span>·</span> Data Science for Engineering Design</a>
+<nav><a href="index.html">All activities</a><a href="https://judeokolie.gitbook.io/">Course book</a></nav></header>
+<main>
+<div id="hd"></div>
+<p class="muted"><b>How:</b> click a card, then click a category (or drag it). Click a placed card to send it back. Press <b>Check</b> when done.</p>
+<div class="pool" id="pool"></div>
+<div class="bins" id="bins"></div>
+<div class="toolbar"><button class="btn primary" id="check">Check answers</button><button class="btn" id="reveal">Show all answers</button><button class="btn" id="reset">Reset</button><span class="score" id="score"></span></div></main>
+<footer>CHEG 472B · Bucknell University · Dr. Jude Okolie. Free to use in class. Deon checklist © DrivenData (MIT licence).</footer>
+<script src="data.js"></script><script>
+const P=new URLSearchParams(location.search), A=COURSE.acts.find(a=>a.slug==P.get('a'))||COURSE.acts[0];
+document.title=A.title+' · CHEG 472B';
+const $=id=>document.getElementById(id);
+$('hd').innerHTML=`<span class="pill">${A.week}</span><h1>${A.title}</h1><p>${A.intro}</p>`;
+let sel=null;
+function chip(k){const c=document.createElement('div');c.className='chip';c.draggable=true;c.dataset.k=k;c.textContent=A.items[k][0];
+ c.onclick=e=>{e.stopPropagation();if(c.parentElement.id!=='pool'){$('pool').appendChild(c);clear();return}
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));sel=(sel===c)?null:c;if(sel)c.classList.add('sel');};
+ c.ondragstart=e=>{e.dataTransfer.setData('text',k)};return c;}
+function clear(){document.querySelectorAll('.chip').forEach(c=>{c.classList.remove('ok','bad');const w=c.querySelector('.why');if(w)w.remove()});$('score').textContent='';}
+function build(){$('pool').innerHTML='';$('bins').innerHTML='';
+ A.items.map((_,k)=>k).sort(()=>Math.random()-.5).forEach(k=>$('pool').appendChild(chip(k)));
+ A.bins.forEach((b,j)=>{const d=document.createElement('div');d.className='bin';d.dataset.j=j;d.innerHTML=`<h3>${b}</h3>`;
+  d.onclick=()=>{if(sel){d.appendChild(sel);sel.classList.remove('sel');sel=null;clear();}};
+  d.ondragover=e=>{e.preventDefault();d.classList.add('target')};d.ondragleave=()=>d.classList.remove('target');
+  d.ondrop=e=>{e.preventDefault();d.classList.remove('target');d.appendChild(document.querySelector(`.chip[data-k="${e.dataTransfer.getData('text')}"]`));clear();};
+  $('bins').appendChild(d);});}
+function check(reveal){clear();let ok=0,placed=0;
+ if(reveal)document.querySelectorAll('.chip').forEach(c=>document.querySelector(`.bin[data-j="${A.items[c.dataset.k][1]}"]`).appendChild(c));
+ document.querySelectorAll('.bin .chip').forEach(c=>{placed++;const it=A.items[c.dataset.k],good=it[1]==c.parentElement.dataset.j;if(good)ok++;
+  c.classList.add(good?'ok':'bad');const w=document.createElement('span');w.className='why';w.textContent=(good?'✓ ':'✗ Belongs in “'+A.bins[it[1]]+'”. ')+it[2];c.appendChild(w);});
+ $('score').textContent=`${ok} / ${A.items.length} correct`+(placed<A.items.length?` (${A.items.length-placed} not placed)`:'');}
+$('check').onclick=()=>check(false);$('reveal').onclick=()=>check(true);$('reset').onclick=build;build();
+</script></body></html>
