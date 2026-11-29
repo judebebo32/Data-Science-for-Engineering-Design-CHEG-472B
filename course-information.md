@@ -13,7 +13,7 @@ Students learn to formulate engineering design questions as data problems; to im
 | Component | Weight |
 |---|---|
 | Team project (1) | 15 % |
-| Homework (HW 1–10) | 15 % |
+| Homework (HW 1–10; plus HW 0 under class contribution) | 15 % |
 | Class contribution (activities, debates) | 5 % |
 | Individual projects (2) | 20 % |
 | GitHub repository | 5 % |
@@ -59,8 +59,8 @@ Class attendance is expected and counts toward class contribution. There are no 
 ## Weekly schedule
 | Week | Topic | Activity | Debate | Due |
 |---|---|---|---|---|
-| 1 | [Data science for engineering design](weeks/week-01.md) | Engineering Design Challenge; AI for All / MIT App Inventor | AI: what engineers do, or their tools? | — |
-| 2 | [Getting started with Python](weeks/week-02.md) | Python Engineering Lab | Why learn to code if AI can? | HW 1; Test 1 announced |
+| 1 | [Data science for engineering design](weeks/week-01.md) | Engineering Design Challenge; AI for All / MIT App Inventor | AI: what engineers do, or their tools? | HW 0 (App Inventor data app) |
+| 2 | [Getting started with Python](weeks/week-02.md) | Python Engineering Lab | Why learn to code if AI can? | HW 0 data in Colab; HW 1; Test 1 announced |
 | 3–4 | [NumPy/pandas; statistics and uncertainty](weeks/week-03-04.md) | Sensor dataset; AI coding challenge | Statistical vs. engineering significance | HW 2 |
 | 5 | [Preprocessing and engineering judgment](weeks/week-05.md) | Messy Engineering Data Challenge | Should AI clean data automatically? | HW 3; Test 1 demo |
 | 6 | [EDA and visualization](weeks/week-06.md) | Engineering Data Story | Can AI find relationships without physics? | Individual project proposal; HW 5 |

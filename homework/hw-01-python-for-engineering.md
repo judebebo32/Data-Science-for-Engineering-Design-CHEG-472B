@@ -22,7 +22,7 @@ Build a small, **tested** Python engineering calculator for one real-life scenar
 3. **Design table:** loop over at least **6** design options and build a `pandas` DataFrame of the results.
 4. **Plot:** at least one labelled figure (with units) that shows the trade-off, plus a one-sentence takeaway.
 5. **Recommendation:** 3–5 sentences, written by you, stating your recommended design and its main assumption.
-6. **Data touch:** load **one** real file ([`nyc_airquality.csv`](https://raw.githubusercontent.com/judebebo32/Data-Science-for-Engineering-Design-CHEG-472B/main/data/nyc_airquality.csv) or [`household_power_3weeks.csv`](https://raw.githubusercontent.com/judebebo32/Data-Science-for-Engineering-Design-CHEG-472B/main/data/household_power_3weeks.csv)) and use one real number from it in your scenario (e.g., the mean summer temperature or a peak household load). Report how many missing values the column had.
+6. **Data touch:** load **one** real file (**your own HW 0 app CSV** (recommended), [`nyc_airquality.csv`](https://raw.githubusercontent.com/judebebo32/Data-Science-for-Engineering-Design-CHEG-472B/main/data/nyc_airquality.csv) or [`household_power_3weeks.csv`](https://raw.githubusercontent.com/judebebo32/Data-Science-for-Engineering-Design-CHEG-472B/main/data/household_power_3weeks.csv)) and use one real number from it in your scenario (e.g., the mean summer temperature or a peak household load). Report how many missing values the column had.
 
 ### How to submit
 1. Work in Google Colab: **File → Save a copy in Drive**, then rename it `HWx_LastName.ipynb`.

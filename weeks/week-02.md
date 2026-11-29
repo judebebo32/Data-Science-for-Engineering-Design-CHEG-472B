@@ -28,6 +28,8 @@ Before the debate, ask an AI tool to write the `pressure_drop` function. Compare
 [🃏 Python, Pandas and Statistics Essentials (Weeks 2–4) — flashcards + quiz](https://judebebo32.github.io/Data-Science-for-Engineering-Design-CHEG-472B/flashcards.html?d=w02-04-python-pandas-stats) · [🖨️ Printable flashcards (PDF)](https://judebebo32.github.io/Data-Science-for-Engineering-Design-CHEG-472B/pdf/w02-04-python-pandas-stats.pdf) · [🎮 Kahoot import file (.xlsx)](https://github.com/judebebo32/Data-Science-for-Engineering-Design-CHEG-472B/raw/main/activities/kahoot/kahoot-w02-04-python-pandas-stats.xlsx)
 
 ## 📝 Assignment
+**Bring your HW 0 CSV to class:** Part 6 of the notebook loads the data from your own App Inventor app.
+
 [**HW 1 — Python for Engineering**](../homework/hw-01-python-for-engineering.md) (due before Week 3) · [**Test 1 — Build and Automate**](../assessments/test-1-build-and-automate.md) is announced this week.
 
 ## 🎥 Videos

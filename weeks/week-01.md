@@ -36,8 +36,13 @@ By the end of the week you can:
 
 Format: split the class in two; 5 min preparation, 2 min opening per side, 6 min open floor, 1 min closing. Each student writes a two-sentence personal position afterwards. Write it in your own words; no AI.
 
-## 🛠️ Workshop: AI for All and MIT App Inventor
-Build a first phone app in [MIT App Inventor](https://appinventor.mit.edu/) (free, browser-based). This prepares you for the phone-control option in [Test 1](../assessments/test-1-build-and-automate.md). Try a "talk to me" text-to-speech app, then an app that reads the phone's accelerometer.
+## 🛠️ Workshop: AI for All and MIT App Inventor (class 2, 40 min)
+Build a first phone app in [MIT App Inventor](https://ai2.appinventor.mit.edu/) (free, browser-based):
+1. **Warm-up (15 min):** follow the official "Talk To Me" text-to-speech tutorial (video below) and run it on your phone through the Companion app.
+2. **Start your assignment (25 min):** begin the HW 0 worked example: add the accelerometer, Clock and File components and get the first rows of data appearing. Leave class with a working Start button.
+
+## 📝 Assignment
+[**HW 0 — Week 1 Design Assignment: Build a Data-Collecting App with MIT App Inventor**](../homework/hw-00-app-inventor-data-app.md) (due before Week 2). Pick one of six design briefs (a machine vibration logger, ramp slope checker, light logger, walking logger, lab data-entry app or your own idea), collect real data, and frame the problem with the Week 1 framework. **Keep your CSV:** you will analyse it in Python in Week 2, and the same skills carry into Test 1, Option 3.
 
 ## 🎥 Videos
 | Video | Channel | Length |
@@ -47,6 +52,7 @@ Build a first phone app in [MIT App Inventor](https://appinventor.mit.edu/) (fre
 | [Data Analytics vs Data Science](https://www.youtube.com/watch?v=dcXqhMqhZUo) | IBM Technology | 6:30 |
 | [AI for Everyone (course intro)](https://www.youtube.com/watch?v=JPcx9qHzzgk) | DeepLearningAI | 7:41 |
 | [Large Language Models explained briefly](https://www.youtube.com/watch?v=LPZh9BOjkQs) | 3Blue1Brown | 7:58 |
+| [Talk To Me (part 1), MIT App Inventor Tutorial #1](https://www.youtube.com/watch?v=Vdo8UdkgDD8) | MIT App Inventor | 6:47 |
 
 ## 📚 Additional reading (free)
 - *Computational and Inferential Thinking* (Berkeley Data 8), [Chapter 1: Data Science](https://inferentialthinking.com/)

@@ -16,7 +16,7 @@ Welcome! This course teaches engineers to **use data, Python and AI to make bett
 | [Course information](course-information.md) | Grading, the 0/5/10 rubric, the AI Engineering Log, policies |
 | [Getting started with Colab](getting-started-colab.md) | Set up in 10 minutes; no installation needed |
 | [Weekly modules](weeks/week-01.md) | Topics, notebooks, flashcards, activities, debates, videos and readings for Weeks 1–14 |
-| [Homework](homework/README.md) | HW 1–10 with real-life scenarios and dataset choices |
+| [Homework](homework/README.md) | HW 0–10 with real-life scenarios and dataset choices |
 | [Test 1 · Build and Automate](assessments/test-1-build-and-automate.md) | Five robot/automation project options (ELEGOO car, phone control, 3D-printed builds) |
 | [Projects](projects/individual-projects.md) | Individual projects and the final group project, with example GitHub repos |
 | [Interactive activities](https://judebebo32.github.io/Data-Science-for-Engineering-Design-CHEG-472B/) | Flashcards, Kahoot-style quizzes, sorting games and explorers for class |

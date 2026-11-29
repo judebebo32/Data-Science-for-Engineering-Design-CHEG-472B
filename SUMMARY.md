@@ -27,6 +27,7 @@
 ## Homework
 
 * [Homework Overview](homework/README.md)
+  * [HW 0 — Week 1 Design Assignment: App Inventor Data App](homework/hw-00-app-inventor-data-app.md)
   * [HW 1 — Python for Engineering](homework/hw-01-python-for-engineering.md)
   * [HW 2 — Engineering Data Analysis](homework/hw-02-engineering-data-analysis.md)
   * [HW 3 — Data Cleaning and Feature Engineering](homework/hw-03-data-cleaning.md)
