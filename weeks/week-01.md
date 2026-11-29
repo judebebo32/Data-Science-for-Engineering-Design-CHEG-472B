@@ -39,10 +39,12 @@ Format: split the class in two; 5 min preparation, 2 min opening per side, 6 min
 ## 🛠️ Workshop: AI for All and MIT App Inventor (class 2, 40 min)
 Build a first phone app in [MIT App Inventor](https://ai2.appinventor.mit.edu/) (free, browser-based):
 1. **Warm-up (15 min):** follow the official "Talk To Me" text-to-speech tutorial (video below) and run it on your phone through the Companion app.
-2. **Start your assignment (25 min):** begin the HW 0 worked example: add the accelerometer, Clock and File components and get the first rows of data appearing. Leave class with a working Start button.
+2. **Start your assignment (25 min):** begin the Individual Project 1 worked example: add the accelerometer, Clock and File components and get the first rows of data appearing. Leave class with a working Start button.
 
-## 📝 Assignment
-[**HW 0 — Week 1 Design Assignment: Build a Data-Collecting App with MIT App Inventor**](../homework/hw-00-app-inventor-data-app.md) (due before Week 2). Pick one of six design briefs (a machine vibration logger, ramp slope checker, light logger, walking logger, lab data-entry app or your own idea), collect real data, and frame the problem with the Week 1 framework. **Keep your CSV:** you will analyse it in Python in Week 2, and the same skills carry into Test 1, Option 3.
+## 📝 Individual Project 1 (assigned this week)
+[**Individual Project 1 — Build a Data-Collecting App with MIT App Inventor**](../projects/individual-project-1-app-inventor.md). Pick one of six design briefs (a machine vibration logger, ramp slope checker, light logger, walking logger, lab data-entry app or your own idea), collect real data, and frame the problem with the Week 1 framework.
+- **Checkpoint before the Week 2 class:** a working app and your CSV.
+- **Final due at the end of Week 2:** you analyse your own CSV in Python in Week 2 and submit the app, data, notebook and a two-page report. The same skills carry into Test 1, Option 3.
 
 ## 🎥 Videos
 | Video | Channel | Length |

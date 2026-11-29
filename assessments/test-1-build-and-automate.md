@@ -22,7 +22,7 @@ Build a physical system, **collect data from its sensors**, and use that data (w
 - **Automate and measure:** the collision rate and closest approach, fixed threshold vs. your model-based threshold, over 20 runs. Include the uncertainty in the sensor readings.
 
 ### Option 3 · Phone-controlled car with MIT App Inventor (+ tilt or voice control)
-*Builds directly on your [HW 0 App Inventor app](../homework/hw-00-app-inventor-data-app.md): the same sensor and Clock blocks, now sending commands to the car instead of saving them.*
+*Builds directly on your [Individual Project 1 App Inventor app](../projects/individual-project-1-app-inventor.md): the same sensor and Clock blocks, now sending commands to the car instead of saving them.*
 - **Build:** the car plus a phone app made in [MIT App Inventor](https://appinventor.mit.edu/) that talks to the car over Bluetooth or Wi-Fi. (The V4.0 includes a Wi-Fi camera module and the ELEGOO app protocol; alternatively add an HC-05/HC-06 Bluetooth module.)
 - **Data:** use the phone's **accelerometer**. Record tilt angles while users try to drive.
 - **Model:** choose the tilt **dead-zone and gain** from the data (or train a small classifier for gestures), so that driving is smooth and unintended moves are rare.

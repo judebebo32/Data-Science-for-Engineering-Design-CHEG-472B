@@ -1,11 +1,11 @@
-# HW 0 — Week 1 Design Assignment: Build a Data-Collecting App with MIT App Inventor
+# Individual Project 1 — Build a Data-Collecting App with MIT App Inventor
 
-**Released:** Week 1 · **Due:** before the Week 2 class · **Work:** individually or in pairs · **Time:** about 2–3 hours\
-**Grade:** 0 / 5 / 10 rubric, counted under **Class contribution** (so the 10 numbered homeworks keep their 15 %)\
-**Tools:** [MIT App Inventor](https://ai2.appinventor.mit.edu/) (free, in the browser) and the MIT App Inventor Companion app on an Android or iOS phone. No coding experience is needed.
+**Assigned:** Week 1 · **Checkpoint:** a working app and your CSV, before the Week 2 class · **Final due:** end of Week 2 (before the Week 3 class)\
+**Work:** individual · **Weight:** Individual Project 1 of 2 (Individual Projects are 20 % of the grade) · **Rubric:** 0 / 5 / 10\
+**Tools:** [MIT App Inventor](https://ai2.appinventor.mit.edu/) (free, in the browser), the MIT App Inventor Companion app on an Android or iOS phone, and Google Colab. No coding experience is needed to start.
 
 ## Goal
-Design and build a **simple phone app that measures something about an engineering system and saves the readings as a CSV file**. You are acting as both the engineer who defines the problem and the person who builds the data-collection tool.
+Design and build a **simple phone app that measures something about an engineering system and saves the readings as a CSV file**. You are acting as both the engineer who defines the problem and the person who builds the data-collection tool. In Week 2 you then analyse your own data in Python.
 
 ## How this fits the course
 This is deliberately the first step of a thread that runs through the semester:
@@ -13,7 +13,7 @@ This is deliberately the first step of a thread that runs through the semester:
 | When | What you do with this app and its data |
 |---|---|
 | **Week 1** (now) | Frame a problem with **inputs, design variables, constraints, objectives and outputs**, then build a tool that collects **experimental data** for it |
-| **Week 2** | Load **your own CSV** in the Colab notebook ([Part 6](https://colab.research.google.com/github/judebebo32/Data-Science-for-Engineering-Design-CHEG-472B/blob/main/notebooks/01_Getting_Started_with_Python_in_Colab.ipynb)) and use it for the **data touch** in [HW 1](hw-01-python-for-engineering.md) |
+| **Week 2** | Load **your own CSV** in the Colab notebook ([Part 6](https://colab.research.google.com/github/judebebo32/Data-Science-for-Engineering-Design-CHEG-472B/blob/main/notebooks/01_Getting_Started_with_Python_in_Colab.ipynb)), finish the project analysis, and reuse one number as the **data touch** in [HW 1](../homework/hw-01-python-for-engineering.md) |
 | **Weeks 3–4** | Quantify the noise and uncertainty in your own measurements (mean, standard deviation, sampling-interval jitter) |
 | **Test 1** | Reuse the same App Inventor skills for **Option 3**, the phone-controlled car, in [Test 1](../assessments/test-1-build-and-automate.md) |
 
@@ -32,7 +32,7 @@ This is deliberately the first step of a thread that runs through the semester:
 ## Step 1 · Set up (15 min)
 1. Go to [ai2.appinventor.mit.edu](https://ai2.appinventor.mit.edu/) and sign in with a Google account.
 2. Install the **MIT App Inventor Companion** on your phone ([setup guide](https://appinventor.mit.edu/explore/ai2/setup)). No phone? Use the [emulator](https://appinventor.mit.edu/explore/ai2/setup-emulator) and choose Brief E.
-3. Start a new project named `HW0_LastName`, then connect your phone with **Connect → AI Companion** and scan the QR code ([Wi-Fi connection guide](https://appinventor.mit.edu/explore/ai2/setup-device-wifi.html)).
+3. Start a new project named `Project1_LastName`, then connect your phone with **Connect → AI Companion** and scan the QR code ([Wi-Fi connection guide](https://appinventor.mit.edu/explore/ai2/setup-device-wifi.html)).
 
 ## Step 2 · Build the app (worked example for Brief A)
 For the other briefs, swap the sensor and the values you save.
@@ -66,30 +66,42 @@ For the other briefs, swap the sensor and the values you save.
 - Briefs B and E: at least **20 rows** (B: at least 3 ramps; E: at least 20 minutes of cooling).
 - Write down anything that might affect the data: where the phone was, its orientation, interruptions.
 
-## Step 4 · Take a first look (no Python yet)
+## Step 4 · Checkpoint: take a first look (before the Week 2 class, no Python yet)
 Open the CSV in Google Sheets or Excel and record:
 1. the number of rows, and the time span covered
 2. the **actual** sampling interval: the average difference between consecutive `time_ms` values. Is it really 200 ms?
 3. one chart, with axis labels and units
 4. whether the data matches your **physics check** from the brief table. If not, why not?
 
+## Step 5 · Analyse it in Python (Week 2)
+Open the Week 2 notebook, upload your CSV and complete **Part 6 (Exercise 2.8)** with your own data:
+1. Convert the timestamps to seconds and compute the quantity you care about (for example, the acceleration magnitude).
+2. Label each row with its **condition** and compare the conditions with `groupby` (mean and standard deviation).
+3. Check the real sampling interval with a histogram, and explain any gaps.
+4. Make at least **two** labelled figures (with units) and write one-sentence takeaways.
+5. Compare the result with your **physics check** and explain any disagreement (sensor noise, placement, sampling rate).
+
 ## What to submit (on Moodle)
 1. **Your app:** export the project in App Inventor via **Projects → Export selected project (.aia)**.
-2. **Your data:** the CSV file (keep it, because you will load it in Week 2).
-3. **A one-page design brief** (PDF), written by you:
+**Checkpoint (before the Week 2 class):** the `.aia` export, the CSV and your Step 4 notes.
+
+**Final (end of Week 2):**
+2. **Your data:** the CSV file.
+3. **Your Colab notebook** (`.ipynb` and a PDF export) with the Step 5 analysis. It must run top to bottom after **Runtime → Restart session and run all**.
+4. **A two-page project report** (PDF), written by you:
    - **User and need:** who would use this, and what decision would the data support?
    - **Problem framing:** the inputs, design variables, constraints, objectives/metrics and outputs (the Week 1 framework)
    - **Data type:** experimental or operational? What are its limitations (sensor quality, sampling rate, placement)?
    - **Screenshots** of your Designer and Blocks screens, plus the Step 4 chart
-   - **Results:** your Step 4 answers, including the physics check
+   - **Results:** your Step 4 and Step 5 findings, with the two figures and the physics check
    - **One improvement:** what you would change in version 2 of the app
 
 ## Grading (0 / 5 / 10)
 | Score | Meaning |
 |---|---|
-| 10 | The app works and exports a clean CSV with a header; the data meets the size and condition requirements; the brief frames the problem clearly with all five Week 1 elements; the physics check is discussed honestly |
-| 5 | The app mostly works, but the data is thin, unlabelled or from one condition only; the framing is incomplete |
-| 0 | No working app or no data; the brief is missing or does not address the problem |
+| 10 | The app works and exports a clean CSV with a header; the data meets the size and condition requirements; the notebook runs and compares the conditions with clear, labelled figures; the report frames the problem with all five Week 1 elements and discusses the physics check honestly |
+| 5 | The app mostly works, but the data is thin or from one condition only; the analysis or framing is incomplete; figures lack units or takeaways |
+| 0 | No working app or no data; the notebook does not run; the report is missing or does not address the problem |
 
 ### AI Engineering Log (required)
 Add this table at the end of every submission. *"I did not use AI for this assignment"* is an acceptable entry.

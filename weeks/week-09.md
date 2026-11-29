@@ -16,7 +16,7 @@
    - Record the outcome in your AI Engineering Log.
    - Peer-feedback rule: **one strength, one question, one concrete suggestion**.
 
-## Individual project: what is due
+## Individual Project 2: what is due
 Notebook/code + engineering report + AI Engineering Log + a short presentation. See [**Individual Projects**](../projects/individual-projects.md) for the brief, the report template and the rubric.
 
 ## 🎥 Videos

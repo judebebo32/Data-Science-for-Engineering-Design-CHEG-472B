@@ -13,7 +13,7 @@ Students learn to formulate engineering design questions as data problems; to im
 | Component | Weight |
 |---|---|
 | Team project (1) | 15 % |
-| Homework (HW 1–10; plus HW 0 under class contribution) | 15 % |
+| Homework (HW 1–10) | 15 % |
 | Class contribution (activities, debates) | 5 % |
 | Individual projects (2) | 20 % |
 | GitHub repository | 5 % |
@@ -59,14 +59,14 @@ Class attendance is expected and counts toward class contribution. There are no 
 ## Weekly schedule
 | Week | Topic | Activity | Debate | Due |
 |---|---|---|---|---|
-| 1 | [Data science for engineering design](weeks/week-01.md) | Engineering Design Challenge; AI for All / MIT App Inventor | AI: what engineers do, or their tools? | HW 0 (App Inventor data app) |
-| 2 | [Getting started with Python](weeks/week-02.md) | Python Engineering Lab | Why learn to code if AI can? | HW 0 data in Colab; HW 1; Test 1 announced |
+| 1 | [Data science for engineering design](weeks/week-01.md) | Engineering Design Challenge; AI for All / MIT App Inventor | AI: what engineers do, or their tools? | Individual Project 1 assigned (App Inventor data app) |
+| 2 | [Getting started with Python](weeks/week-02.md) | Python Engineering Lab | Why learn to code if AI can? | Individual Project 1 due (end of week); HW 1; Test 1 announced |
 | 3–4 | [NumPy/pandas; statistics and uncertainty](weeks/week-03-04.md) | Sensor dataset; AI coding challenge | Statistical vs. engineering significance | HW 2 |
 | 5 | [Preprocessing and engineering judgment](weeks/week-05.md) | Messy Engineering Data Challenge | Should AI clean data automatically? | HW 3; Test 1 demo |
-| 6 | [EDA and visualization](weeks/week-06.md) | Engineering Data Story | Can AI find relationships without physics? | Individual project proposal; HW 5 |
+| 6 | [EDA and visualization](weeks/week-06.md) | Engineering Data Story | Can AI find relationships without physics? | Individual Project 2 proposal; HW 5 |
 | 7 | [Predictive modeling](weeks/week-07.md) | Prediction Challenge | ML model vs. established correlation? | HW 4 |
 | 8 | [Classification](weeks/week-08.md) | Classification Challenge | Who is responsible for wrong AI classifications? | HW 6 |
-| 9 | [Individual Project Studio](weeks/week-09.md) | Peer + AI review | — | Individual project |
+| 9 | [Individual Project Studio](weeks/week-09.md) | Peer + AI review | — | Individual Project 2 |
 | 10 | [Generative AI and AI-assisted coding](weeks/week-10.md) | Human vs. AI coding | Calculator, assistant, collaborator or engineer? | HW 7 |
 | 11 | [Group project launch; Git/GitHub](weeks/week-11.md) | GitHub lab; Hugging Face tour | Open-source or proprietary? | Group proposal; HW 8 |
 | 12 | [Group project studio](weeks/week-12.md) | AI red-team exercise | — | Progress review; HW 10 |

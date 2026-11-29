@@ -18,7 +18,7 @@
 > *Can AI discover engineering relationships without understanding the underlying physics? Correlation vs. causation.*
 
 ## 📝 Due this week
-- [**Individual Project proposal**](../projects/individual-projects.md#proposal-due-week-6)
+- [**Individual Project 2 proposal**](../projects/individual-projects.md#proposal-due-week-6)
 - [**HW 5 — EDA and Engineering Data Story**](../homework/hw-05-eda-data-story.md) (released this week)
 
 ## 🎥 Videos
