@@ -24,6 +24,10 @@
   * [Ethics Toolkit and Readings](weeks/week-13-ethics-toolkit.md)
 * [Week 14 · Final Design Expo](weeks/week-14.md)
 
+## Optional Self-Directed Modules
+
+* [Building AI Agents (Microsoft course)](weeks/self-directed-ai-agents.md)
+
 ## Homework
 
 * [Homework Overview](homework/README.md)

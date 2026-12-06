@@ -32,4 +32,5 @@
 - Vaswani et al. (2017), [*Attention Is All You Need*](https://arxiv.org/abs/1706.03762): read the abstract and Figure 1
 - Microsoft [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners): lessons 1–5 (fundamentals, prompting, responsible use)
 - DeepLearning.AI short course: [ChatGPT Prompt Engineering for Developers](https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/) (free)
+- **Optional next step:** Microsoft [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) (18 lessons on building tool-using agents), set up as a [self-directed module](self-directed-ai-agents.md) with suggested paths and a mini-challenge
 - [Course policy on generative AI](../course-information.md#generative-ai-policy) (this book)
