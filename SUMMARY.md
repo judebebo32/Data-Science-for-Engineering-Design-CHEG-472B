@@ -4,6 +4,7 @@
 * [Course Information](course-information.md)
 * [Getting Started with Google Colab](getting-started-colab.md)
 * [Datasets](datasets.md)
+* [Additional Resources](additional-resources.md)
 * [Interactive Activities, Flashcards and Kahoot](activities.md)
 
 ## Weekly Modules

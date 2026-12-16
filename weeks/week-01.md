@@ -57,6 +57,6 @@ Build a first phone app in [MIT App Inventor](https://ai2.appinventor.mit.edu/) 
 | [Talk To Me (part 1), MIT App Inventor Tutorial #1](https://www.youtube.com/watch?v=Vdo8UdkgDD8) | MIT App Inventor | 6:47 |
 
 ## 📚 Additional reading (free)
-- *Computational and Inferential Thinking* (Berkeley Data 8), [Chapter 1: Data Science](https://inferentialthinking.com/)
+- *Computational and Inferential Thinking* (Berkeley Data 8), [Chapter 1: What is Data Science?](https://inferentialthinking.com/chapters/01/what-is-data-science/)
 - Google [Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course): the intro modules
 - Microsoft [Data Science for Beginners](https://github.com/microsoft/Data-Science-For-Beginners): lessons 1–2 (defining data science, ethics)

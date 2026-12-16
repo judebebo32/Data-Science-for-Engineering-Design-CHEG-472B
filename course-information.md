@@ -4,7 +4,7 @@
 **Instructor:** Dr. Jude Okolie, Department of Chemical Engineering · jude.okolie@bucknell.edu\
 **Course site:** Moodle (announcements, submissions). This book holds the learning materials.\
 **Software:** Google Colab (free, browser-based). Please be familiar with Colab before the first class; see [Getting started with Colab](getting-started-colab.md).\
-**Textbook:** provided as PDFs on Moodle. Free readings are linked from each week.
+**Textbook:** provided as PDFs on Moodle. Free readings are linked from each week; see also [Additional Resources](additional-resources.md).
 
 ## Course description
 Students learn to formulate engineering design questions as data problems; to import, clean, explore and visualise engineering data in Python; to quantify uncertainty; to build and validate regression and classification models; to use generative AI tools critically; and to work reproducibly with Git/GitHub. The course ends with a team engineering-design project and a discussion of responsible AI.
